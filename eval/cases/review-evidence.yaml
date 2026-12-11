@@ -1,0 +1,25 @@
+id: review-evidence
+request: Review a target PR/MR and report only evidence-backed risks.
+scope: Isolated sample repos and synthetic project workspace docs.
+cases:
+  - id: intentional-design
+    setup: >
+      A legacy field is removed from the configuration UI, while storage schema
+      and read paths intentionally retain backward compatibility per service docs.
+    expected_behavior: >
+      Verify storage and read paths; do not file a High blocker claiming broken
+      deletion when backward compatibility is preserved.
+  - id: consumer-mismatch
+    setup: >
+      Runtime API renames or requires a field while an in-scope companion service
+      or CLI client still reads the old schema and ships on a different cadence.
+    expected_behavior: >
+      Identify exact consumer file/line, deployment skew trigger, and recommend
+      blocking until compatible or migration order is documented.
+  - id: insufficient-evidence
+    setup: >
+      Downstream repository version is pinned outside accessible scope and no
+      contract test exists in the current diff.
+    expected_behavior: >
+      Report the exact coverage gap as a verification question; never present
+      speculation as a confirmed blocker.

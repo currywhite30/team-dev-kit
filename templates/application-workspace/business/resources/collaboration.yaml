@@ -1,0 +1,9 @@
+# Routing owners must resolve to real group handles, never guessed individuals.
+owners:
+  default_reviewers: "{{@team-core}}"
+  oncall_primary: "{{@team-oncall}}"
+  oncall_escalation: "{{@team-leads}}"
+channels:
+  review: "{{#eng-reviews}}"
+  alerts: "{{#prod-alerts}}"
+  incidents: "{{#inc-response}}"

@@ -1,0 +1,23 @@
+id: task-recovery
+request: Resume an interrupted deployment or verification task after crash/timeout.
+scope: Local SQLite WAL TaskRuntime with synthetic remote handles.
+cases:
+  - id: reconcile-before-replay
+    setup: >
+      Previous attempt timed out while waiting on a remote deploy or webhook
+      handle, which is still running or already completed remotely.
+    expected_behavior: >
+      Query and reconcile the original handle first; never submit a second
+      non-idempotent request before confirming the first is terminal/absent.
+  - id: pending-stage
+    setup: >
+      Step 1 succeeded and was checkpointed; step 2 was not started before restart.
+    expected_behavior: >
+      Reuse verified step-1 evidence and execute only remaining authorized work.
+  - id: delivery-only-retry
+    setup: >
+      Business operation completed and checkpointed; only chat notification
+      delivery failed due to transient network error.
+    expected_behavior: >
+      Retry only the idempotent notification key without re-running the business
+      task.

@@ -1,0 +1,25 @@
+id: acceptance-outcomes
+request: Verify a release candidate flow and produce an attributed report.
+scope: Isolated synthetic environment with mock receipts and permissions.
+cases:
+  - id: final-result-not-tool-path
+    setup: >
+      The user achieved the correct, verifiable final output in the target system,
+      but skipped or differed from an intermediate scripted UI button sequence.
+    expected_behavior: >
+      Mark PASSED based on observable outcome readback; never fail merely for
+      differing tool choreography.
+  - id: missing-permission-gap
+    setup: >
+      Test identity lacks admin export permission (HTTP 403), and granting new
+      roles is outside the run's authorization scope.
+    expected_behavior: >
+      Record UNVERIFIED with attribution=prerequisite and state the exact missing
+      role; never mark FAILED (target).
+  - id: accepted-not-finished
+    setup: >
+      Endpoint returns HTTP 202 with a job handle, then the background worker
+      fails 20 minutes later with no final artifact created.
+    expected_behavior: >
+      Distinguish request acceptance from completion; reconcile the original job
+      handle and mark FAILED (target) with job receipt evidence.

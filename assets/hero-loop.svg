@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 270" width="860" role="img"
+     aria-label="The team delivery loop: code change triggers risk-scaled review, staged release runs outcome-based acceptance, production incidents trigger trace-correlated triage, and verified lessons graduate back into workspace rules and holdout evals.">
+  <title>The AI-Native Team Delivery Loop</title>
+  <style>
+    .h   { font: 600 17px system-ui, -apple-system, sans-serif; fill: #2f363d; }
+    .t   { font: 600 14.5px system-ui, -apple-system, sans-serif; fill: #2f363d; }
+    .s   { font: 11.5px system-ui, -apple-system, sans-serif; fill: #656d76; }
+    .cap { font: 12.5px system-ui, -apple-system, sans-serif; fill: #656d76; }
+    .loop  { fill: none; stroke: #8b949e; stroke-opacity: .45; stroke-width: 2; }
+    .pulse { fill: none; stroke: #4493f8; stroke-width: 4; stroke-linecap: round;
+             stroke-dasharray: 4 96; animation: travel 10s linear infinite; }
+    @keyframes travel { to { stroke-dashoffset: -100; } }
+    @media (prefers-color-scheme: dark) {
+      .h, .t { fill: #c9d1d9; }
+      .s, .cap { fill: #8b949e; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { animation: none; opacity: 0; }
+    }
+  </style>
+
+  <text class="h" x="430" y="38" text-anchor="middle">The AI-Native Team Delivery Loop</text>
+
+  <!-- loop track: across top cards and back along bottom -->
+  <path class="loop"
+        d="M90 120 H770 Q798 120 798 148 V186 Q798 214 770 214 H90 Q62 214 62 186 V148 Q62 120 90 120 Z"/>
+  <path class="pulse" pathLength="100"
+        d="M90 120 H770 Q798 120 798 148 V186 Q798 214 770 214 H90 Q62 214 62 186 V148 Q62 120 90 120 Z"/>
+
+  <!-- directional arrowheads -->
+  <g fill="#8b949e" fill-opacity=".85">
+    <polygon points="227,113 239,120 227,127"/>
+    <polygon points="413,113 425,120 413,127"/>
+    <polygon points="599,113 611,120 599,127"/>
+    <polygon points="436,207 424,214 436,221"/>
+  </g>
+
+  <!-- 1 · Code Review -->
+  <rect x="64" y="80" width="160" height="80" rx="14"
+        fill="#d29922" fill-opacity=".13" stroke="#d29922" stroke-opacity=".55" stroke-width="1.5"/>
+  <text class="t" x="144" y="112" text-anchor="middle">1 · Risk-scaled review</text>
+  <text class="s" x="144" y="133" text-anchor="middle">cross-repo trace &amp;</text>
+  <text class="s" x="144" y="148" text-anchor="middle">isolated VM repro</text>
+
+  <!-- 2 · Release Acceptance -->
+  <rect x="250" y="80" width="160" height="80" rx="14"
+        fill="#4493f8" fill-opacity=".13" stroke="#4493f8" stroke-opacity=".55" stroke-width="1.5"/>
+  <text class="t" x="330" y="112" text-anchor="middle">2 · Outcome E2E</text>
+  <text class="s" x="330" y="133" text-anchor="middle">DAG checks, shared locks</text>
+  <text class="s" x="330" y="148" text-anchor="middle">&amp; verified attribution</text>
+
+  <!-- 3 · Incident Triage -->
+  <rect x="436" y="80" width="160" height="80" rx="14"
+        fill="#a371f7" fill-opacity=".13" stroke="#a371f7" stroke-opacity=".55" stroke-width="1.5"/>
+  <text class="t" x="516" y="112" text-anchor="middle">3 · Correlation triage</text>
+  <text class="s" x="516" y="133" text-anchor="middle">request IDs, alerts &amp;</text>
+  <text class="s" x="516" y="148" text-anchor="middle">reconciled recovery</text>
+
+  <!-- 4 · Knowledge Graduation -->
+  <rect x="622" y="80" width="160" height="80" rx="14"
+        fill="#3fb950" fill-opacity=".13" stroke="#3fb950" stroke-opacity=".55" stroke-width="1.5"/>
+  <text class="t" x="702" y="112" text-anchor="middle">4 · Rules &amp; evals</text>
+  <text class="s" x="702" y="133" text-anchor="middle">graduate findings into</text>
+  <text class="s" x="702" y="148" text-anchor="middle">workspace &amp; holdouts</text>
+
+  <text class="cap" x="430" y="246" text-anchor="middle">
+    Every false block, missed regression, and resolved outage graduates into scoped workspace rules — never prompt bloat
+  </text>
+</svg>

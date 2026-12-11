@@ -1,0 +1,12 @@
+# Map each repo once; review and deployment rules link here.
+repositories:
+  - id: "{{core-api}}"
+    url: "{{https://github.com/org/core-api}}"
+    default_branch: main
+    owns:
+      - "{{HTTP/RPC ingress and primary business logic}}"
+  - id: "{{worker-service}}"
+    url: "{{https://github.com/org/worker-service}}"
+    default_branch: main
+    owns:
+      - "{{Async job execution and webhook delivery}}"
