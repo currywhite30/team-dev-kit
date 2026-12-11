@@ -25,7 +25,7 @@ Watch `demo.py` execute:
    - Simulates a lost client connection on an in-flight deploy handle (`dep_2026_09`).
    - Enforces **reconcile-before-replay**, confirming remote completion without
      triggering a duplicate deployment.
-3. **Observation deduplication (`exact_then_llm`)**:
+3. **Observation grouping**:
    - Collapses exact repeats and semantic alert variants onto one incident record.
 
 ## Option B — Test your Coding Agent on the fixture workspace (8 minutes)

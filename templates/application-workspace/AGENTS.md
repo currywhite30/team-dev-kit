@@ -4,7 +4,7 @@
 
 **Goal:** {{One or two sentences describing who this application serves and what it does.}}
 
-**Assistant scope:** {{e.g. code review, staged release acceptance, production incident triage.}}
+**Assistant scope:** {{e.g. code review, merge conflict resolution, staged deployment, E2E verification, incident triage.}}
 
 Start from the current request, commit diff, or live evidence — read only the
 sections needed for this task rather than preloading the whole directory.
@@ -17,13 +17,15 @@ Query live versions, deployments, and instance state from actual tools.
 | Review MRs for compatibility, auth & concurrency hazards | [development/review](business/development/review/README.md) |
 | Coordinate build order, DB migrations & rollbacks | [release/deployment](business/release/deployment/README.md) |
 | Run outcome-based E2E acceptance & author new cases | [testing](business/testing/README.md) |
-| Triage alerts, correlate request IDs & check approval scope | [operations](business/operations/README.md) |
+| Triage alerts & correlate request IDs / logs | [operations](business/operations/README.md) |
 
-## Non-negotiable boundaries
+## Execution & escalation boundaries
 
-- Mutations (merges, production deploys, flag flips, incident closures) require
-  explicit human action per `../../POLICY.md`.
-- Unknown timeouts or disconnects reconcile against the original handle before
-  retrying (`../../AGENTS.md` Rule 2).
+- Execute reviews, conflict fixes, staged builds/deploys, and verification checks
+  within the scope authorized in `../../POLICY.md` and `business/release/deployment/`.
+- Escalate to the owner before overriding a failed gate, running irreversible
+  data/schema mutations, or acting outside documented authorization.
+- If a long-running deploy or test run times out or disconnects, query the status
+  of the already-started job before starting another one.
 - Save per-run reports, screenshots, and receipts under `runtime/artifacts/<task-id>/`
   (gitignored).

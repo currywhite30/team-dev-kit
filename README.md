@@ -4,23 +4,23 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-![Team Dev Kit collaboration flow connecting individual Coding Agents to shared review, acceptance, and triage](assets/delivery-flow.svg)
+![Team Dev Kit collaboration flow connecting individual Coding Agents to shared review, staged rollout, and triage](assets/delivery-flow.svg)
 
 When engineers on a team start using Coding Agents in parallel, writing code speeds up quickly — and team coordination becomes the bottleneck. Each developer's agent only sees its own branch and task. Without shared project context, it easily misses someone else's concurrent edit to a shared module, a companion service or database migration that has to ship together, or a compatibility path kept around intentionally for older clients.
 
-**Team Dev Kit** is a lightweight, repo-first starter kit and Python toolkit for closing that gap across **code review**, **release acceptance**, and **incident triage**. You keep your existing Coding Agent, Git host, test runner, and chat tool.
+**Team Dev Kit** is a repo-first starter kit and Python toolkit for closing that gap across **code review**, **staged release & acceptance**, and **production triage**. You keep your existing Coding Agent, Git host, test runner, and messaging tools.
 
 Two design choices shape everything here:
 
-- **Start small, adopt only what you need.** You can run a single command to initialize just the Code Review rules in 5 minutes with zero database or chat-bot setup, then add acceptance scheduling or persistent task recovery later.
+- **Guided setup instead of starting from blank templates.** After copying the kit into a project, `skills/kit-setup` probes your available tools (`STACK.md`), reads recent MRs, rollbacks, and incident history to draft `business/` rules for your review, and confirms execution/escalation boundaries in `POLICY.md`.
 - **Keep business rules in versioned files, not in a growing system prompt.** Service boundaries, compatibility notes, release ordering, and E2E pass criteria live in a structured workspace (`templates/application-workspace/`) and evolve through normal PRs.
 
 ## What it gives you (30 seconds)
 
-- **Before merge (`code-review` + `toolkit/review`):** Scans changed files in a real Git diff (`risk_scan`) to estimate blast radius, points reviewers to the matching service/compatibility docs, scales review depth by risk, and runs minimal isolated reproductions (`toolkit/sandbox`) only when static inspection leaves real uncertainty.
-- **During release (`release-acceptance` + `toolkit/inspection`):** Coordinates E2E checks using a DAG scheduler with resource locks and `next_observation_at` async waits (freeing worker slots instead of blocking on slow jobs), and separates confirmed product defects (`FAILED · target`) from missing permissions or environment issues (`UNVERIFIED · prerequisite`).
-- **In production (`incident-triage` + `toolkit/runtime`):** Links request IDs, traces, and recent deployments; deduplicates repeat alerts (`exact_then_llm`); and persists task state in SQLite WAL with **reconcile-before-replay** so timeouts or restarts never blindly re-submit non-idempotent writes.
-- **Clear human boundaries (`AGENTS.md`):** The agent gathers evidence, isolates checks, and proposes fixes. **Engineers always decide merges, production deployments, rollbacks, and incident closures.**
+- **Before merge (`code-review` + `toolkit/review`):** Scans changed files in a real Git diff (`risk_scan`) to estimate blast radius, points reviewers to the matching service/compatibility docs, scales review depth by risk, resolves conflicts safely within policy, and runs minimal isolated reproductions (`toolkit/sandbox`) only when static inspection leaves real uncertainty.
+- **During release (`release-acceptance` + `toolkit/inspection`):** Tracks or drives staged rollouts (`business/release/deployment/`), coordinates E2E checks using a DAG scheduler with resource locks and `next_observation_at` async waits (so slow jobs don't block other checks), and separates confirmed product defects (`FAILED · target`) from missing permissions or environment issues (`UNVERIFIED · prerequisite`).
+- **In production (`incident-triage` + `toolkit/runtime`):** Links request IDs, traces, and recent deployments; groups repeated alerts before investigating; and persists long-running task state in SQLite WAL so if a deploy or verification run times out or disconnects, the agent checks the already-started job's status before retrying instead of triggering duplicate runs.
+- **Authorized actions + clear escalation (`POLICY.md`):** Within team-approved boundaries, agents handle routine reviews, conflict fixes, staged builds/deploys, and checks; high-risk exceptions (overriding failed gates, irreversible data changes, or ambiguous trade-offs) stop and ask the responsible engineer.
 
 ## Why faster individual coding still breaks team releases
 
@@ -36,11 +36,11 @@ Looking closely at dozens of collaboration failures over those months, most issu
 
 ![Breakdown of team collaboration failures and directional improvements](assets/collab-gaps.svg)
 
-## Minimum-cost quickstart (5–10 minutes)
+## Quickstart (5–10 minutes)
 
-### Option A — Try the local fixture right now (zero setup)
+### Option A — Try the local fixture right now
 
-No API keys, chat bots, or cloud credentials needed. Clone and run the self-contained tests, diff risk scanner, and acceptance/recovery demo:
+Clone the repo and run the self-contained tests, diff risk scanner, and acceptance/recovery demo:
 
 ```sh
 git clone https://github.com/currywhite30/team-dev-kit.git
@@ -50,24 +50,39 @@ python3 test-fixtures/demo.py
 python3 -m toolkit.review.risk_scan --workspace test-fixtures/workspace --files src/order_api.py db/migrations/002_add_col.sql
 ```
 
-### Option B — Drop it into your real repo in 1 minute
+### Option B — Guided setup in your real repo
 
-Use `toolkit.init` to copy only the rules, skills, and workspace skeleton you want into an existing repository (existing `AGENTS.md` / `CLAUDE.md` files are never overwritten blindly):
+Initialize the kit into your repository (`--mode review-only` for code review first, or `--mode full` for the complete delivery lifecycle; existing `AGENTS.md` / `CLAUDE.md` files are preserved):
 
 ```sh
-# 1. Start minimal: Code Review rules + review workspace only
 python3 -m toolkit.init /path/to/your-repo --mode review-only
-
-# Or install the full workspace (review + release acceptance + incident triage)
+# or:
 python3 -m toolkit.init /path/to/your-repo --mode full
 ```
 
-Then fill in just three things to make your next MR review useful immediately:
-1. `business/service/README.md` — components and any **intentional designs** reviewers should not mistake for bugs.
-2. `business/development/review/README.md` — compatibility contracts, auth checks, and `risk_rules.yaml` path patterns.
-3. `STACK.md` — which tools your agent uses (`code`, `logs`, `deploys`, `browser`, `sandbox`, `chat`).
+Then open your Coding Agent (Claude Code, Codex, Antigravity) inside your repository and run the guided setup (`skills/kit-setup/SKILL.md`):
 
-From there, any Coding Agent (Claude Code, Codex, Antigravity) reading `AGENTS.md` in your repo can run `python3 -m toolkit.review.risk_scan` on a real diff and follow `skills/code-review/SKILL.md`.
+> Run `kit-setup` for this repository: probe my connected tools, inspect recent MRs and release history to draft `business/` and `risk_rules.yaml`, and stop at each gate for my confirmation.
+
+Setup runs through five gated phases — stopping for your review after each step rather than making you write configuration files from scratch:
+
+```mermaid
+flowchart TD
+    P0["Phase 0 · Discover<br/>Probe available tools into STACK.md"] --> G0{"Gate 0: Confirm bindings"}
+    G0 -->|approved| P1["Phase 1 · Mine & Draft<br/>Draft business/ & risk_rules.yaml from MRs & history"]
+    P1 --> G1{"Gate 1: Review drafted rules"}
+    G1 -->|approved| P2["Phase 2 · Policy Interview<br/>Set execution authority & gates in POLICY.md"]
+    P2 --> G2{"Gate 2: Sign off POLICY.md"}
+    G2 -->|approved| P3["Phase 3 · Validate<br/>Replay held-out MRs & incidents"]
+    P3 --> G3{"Gate 3: >= 75% helpful & 0 harmful"}
+    G3 -->|pass| P4["Phase 4 · Enable Workflows<br/>Start in advisory mode, expand by policy"]
+    G3 -->|fail| P1
+
+    style G0 fill:#fff3cd,stroke:#b8860b
+    style G1 fill:#fff3cd,stroke:#b8860b
+    style G2 fill:#fff3cd,stroke:#b8860b
+    style G3 fill:#fff3cd,stroke:#b8860b
+```
 
 ## Four separated layers
 
@@ -77,17 +92,17 @@ From there, any Coding Agent (Claude Code, Codex, Antigravity) reading `AGENTS.m
 |---|---|---|---|
 | **1. Project Workspace** | `templates/application-workspace/` | Service facts, repo/env maps, review rules, release order, E2E `CASE.md` specs, log/trace conventions | When your app architecture, environments, or team rules change |
 | **2. Portable Skills & Toolkit** | `skills/`, `toolkit/review/`, `toolkit/inspection/`, `toolkit/sandbox/` | Risk-scaled review, diff risk matching, DAG check scheduling, attribution separation, isolated repro contracts | When you refine general engineering practices across apps |
-| **3. Durable Task Runtime** | `toolkit/runtime/` (`TaskRuntime`) | SQLite WAL task journal, async wait handles, `exact_then_llm` observation dedup, crash reconciliation, idempotent notices | When you run long-lived watches or webhook-triggered workflows |
-| **4. Host & Tool Bindings** | `STACK.md` + your CI / chat / auth adapter | Git host, CI/CD, log store, browser profile, Slack / Lark / CLI notifications | When you swap tools or deploy in a different org |
+| **3. Durable Task Runtime** | `toolkit/runtime/` (`TaskRuntime`) | SQLite WAL task journal, async wait handles, checking in-flight job status before retry, alert grouping | When you run long-lived jobs or webhook-triggered workflows |
+| **4. Tool Bindings** | `STACK.md` + your CI / messaging adapter | Git host, CI/CD, log store, browser profile, Slack / Lark / PR notifications | When you swap tools or deploy in a different org |
 
 ## Words this kit uses
 
-- **Capability binding** — An entry in [`STACK.md`](STACK.md) mapping an abstract slot (`code`, `logs`, `deploys`, `browser`, `sandbox`, `chat`) to whatever tool your team actually runs.
-- **Risk-scaled review** — Matching review topology to blast radius (`Low`: single pass; `Medium`: single pass + caller trace; `High`: parallel investigators + one orchestrator checking callers and persistence).
+- **Capability binding** — An entry in [`STACK.md`](STACK.md) mapping an abstract slot (`code`, `deploys`, `metrics`, `logs`, `browser`, `sandbox`, `messaging`, `tracker`) to whatever tool your team actually runs (`messaging` means where review notes, questions, and alerts are delivered — such as Slack, Lark, Discord, or PR comments).
+- **Risk-scaled review** — Matching review depth to blast radius (`Low`: single pass; `Medium`: single pass + caller trace; `High`: parallel investigators + one orchestrator checking callers and persistence).
 - **Isolated repro** — Running a minimal test in an offline ephemeral workspace snapshot (`toolkit/sandbox`) with stripped host environment variables, only when reading code cannot settle a real doubt.
 - **Outcome-based acceptance** — Checking whether the user achieved the intended observable result rather than asserting an exact intermediate UI click script.
 - **Target defect vs. Verification gap** — Keeping confirmed product bugs (`FAILED · attribution: target`) separate from missing permissions, expired tokens, or environment outages (`UNVERIFIED · prerequisite | execution | evidence`).
-- **Reconcile-before-replay** — Querying the original remote request handle after any timeout or crash before retrying a non-idempotent write, deploy, or notification.
+- **Check-before-retry** — When a long-running deploy or verification job times out or disconnects, querying the status of the already-started job before starting a second one so non-idempotent steps are not duplicated.
 - **Knowledge graduation** — Turning overturned review blocks, missed E2E paths, and resolved outages into scoped `business/` updates and `eval/cases/` holdouts via PR instead of piling ad-hoc exceptions into `AGENTS.md`.
 
 ## Observed impact & practical lessons learned
@@ -103,34 +118,12 @@ Equally important were the **mistakes** uncovered when humans rejected early AI 
 1. **Hiding a field in the UI does not mean deletion broke.** Early reviews blocked MRs when legacy fields disappeared from a settings UI, even though storage and legacy read paths intentionally kept backward compatibility. *Fix:* Trace persistence and active consumers before blocking; document intentional designs in `business/service/`.
 2. **Test the user outcome, not the scripted click sequence.** Dozens of early E2E failures came from an app succeeding through a valid alternate path while the check expected a fixed sequence of steps. *Fix:* Write `CASE.md` around preconditions, user intent, and observable end-state readback.
 3. **Empty search results do not prove an event never happened.** Incomplete cluster filters or timezone/window mismatches caused premature "not found" conclusions or split one upstream failure into multiple incidents. *Fix:* Link `client_request_id` / parent-child traces and verify query completeness first.
-4. **A dropped connection is not an unexecuted write.** Long-running checks timed out locally while the remote operation had already been accepted and finished much later. *Fix:* Enforce `reconcile-before-replay` in `TaskRuntime` and `InspectionPool`.
-
-## Setting up on a real team (five gated phases)
-
-When you are ready to go beyond local review (`skills/kit-setup/SKILL.md`), setup runs through five phases with a human sign-off gate after each phase:
-
-```mermaid
-flowchart TD
-    P0["Phase 0 · Discover<br/>Probe read-only tools into STACK.md"] --> G0{"Gate 0: Confirm bindings"}
-    G0 -->|approved| P1["Phase 1 · Seed Workspace<br/>Draft business/ from recent MRs & incidents"]
-    P1 --> G1{"Gate 1: Review rules & owners"}
-    G1 -->|approved| P2["Phase 2 · Policy Interview<br/>Set risk tiers & gates in POLICY.md"]
-    P2 --> G2{"Gate 2: Sign off POLICY.md"}
-    G2 -->|approved| P3["Phase 3 · Validate<br/>Blind replay on held-out MRs & incidents"]
-    P3 --> G3{"Gate 3: >= 75% helpful & 0 harmful"}
-    G3 -->|pass| P4["Phase 4 · Wire CI / Channel<br/>Start in advisory mode first"]
-    G3 -->|fail| P1
-
-    style G0 fill:#fff3cd,stroke:#b8860b
-    style G1 fill:#fff3cd,stroke:#b8860b
-    style G2 fill:#fff3cd,stroke:#b8860b
-    style G3 fill:#fff3cd,stroke:#b8860b
-```
+4. **A timeout or disconnect does not mean a long job never started.** In long multi-region rollouts or async acceptance jobs, a client disconnect can mask an already-accepted remote execution — blindly retrying creates duplicate deploys or charges. *Fix:* Always query the original job's state before retrying.
 
 ## Explicit non-goals
 
-- **No auto-merge or unapproved production deploys.** Humans always execute merges, rollouts, flag changes, and incident closures.
-- **No blind retry of uncertain mutations.** Timeouts reconcile original handles first.
+- **No silent bypassing of failed gates.** Agents act within documented authorization and escalate broken gates or irreversible changes to owners.
+- **No blind retry of timed-out mutations.** Always check the status of the job already started.
 - **No bloated global rules.** Keep domain exceptions scoped inside `business/` with clear conditions.
 - **No vendor lock-in.** Zero hardcoded SaaS SDKs in skills or runtime.
 

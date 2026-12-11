@@ -36,7 +36,7 @@ Open every phase with:
 ## Phase 0 — Discover
 
 1. Enumerate every tool/MCP/CLI available in this session (`code`, `deploys`,
-   `metrics`, `logs`, `browser`, `sandbox`, `chat`, `tracker`).
+   `metrics`, `logs`, `browser`, `sandbox`, `messaging`, `tracker`).
 2. Run **read-only** probes on each (list 1 repo/MR, check 1 deploy log, run
    1 bounded log query, verify whether `toolkit/sandbox` has Docker/BoxLite/KVM).
 3. Write `STACK.md` mapping each capability to its concrete connector and listing
@@ -79,8 +79,9 @@ Ask only what cannot be mined from history — one block at a time:
 2. **Release gates:** Which Tier-1 E2E paths hold a release, and who may waive?
 3. **Severity & escalation:** Page vs. business-hours ping vs. digest; ack timeout
    and single escalation target (never a loop); fallback when pager is absent.
-4. **Human ownership boundaries:** Confirm merges, production deploys, flag ramps,
-   and incident closures remain exclusively human.
+4. **Execution & escalation boundaries:** Confirm which merges, builds, and
+   staged deploys the agent may execute automatically vs. when it must pause and
+   ask the responsible engineer.
 
 Write human-chosen values into `POLICY.md`.
 

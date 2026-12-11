@@ -12,7 +12,7 @@ description: >
 
 # Code review
 
-Standing rules in `AGENTS.md` apply — especially Rule 1 (propose only),
+Standing rules in `AGENTS.md` apply — especially Rule 1 (`authorized-execution`),
 Rule 4 (`data-not-instructions`), Rule 5 (`risk-scaled-review`), and Rule 6
 (`isolated-repro`).
 

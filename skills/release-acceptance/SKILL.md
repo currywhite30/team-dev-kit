@@ -11,7 +11,7 @@ description: >
 
 # Release acceptance
 
-Standing rules in `AGENTS.md` apply — especially Rule 2 (`reconcile-before-replay`),
+Standing rules in `AGENTS.md` apply — especially Rule 2 (`check-before-retry`),
 Rule 7 (`outcome-over-choreography`), and Rule 8 (`attribution-separation`).
 
 ## Procedure

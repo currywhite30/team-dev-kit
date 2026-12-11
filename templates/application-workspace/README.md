@@ -2,9 +2,9 @@
 
 # Application Workspace Template
 
-Copy this entire directory into your product repository (or a dedicated ops/assistant
-repo) to give your Coding Agent a clean, progressive-loading map of your system.
-Replace placeholder descriptions with your real services, repos, rules, and E2E cases.
+Copy this directory (or run `python3 -m toolkit.init <repo>`) and run the
+guided `kit-setup` skill so the agent drafts these files from your existing
+repos, MRs, and docs rather than writing them from scratch.
 
 ```text
 application-workspace/
@@ -15,7 +15,7 @@ application-workspace/
 │   ├── development/review/      # Compatibility, auth, data & concurrency review hazards
 │   ├── release/deployment/      # Service pairing, migration order & rollback criteria
 │   ├── testing/                 # Outcome-based E2E conventions, case authoring & cases/
-│   └── operations/              # Alert rules, log/trace semantics, approval boundaries
+│   └── operations/              # Alert rules & log/trace semantics
 └── runtime/
     └── artifacts/               # Per-run screenshots, receipts & reports (gitignored)
 ```

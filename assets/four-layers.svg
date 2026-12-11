@@ -1,22 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" role="img"
-     aria-label="Four decoupled layers: Project Workspace for facts and rules, Skills and Inspection for methods, TaskRuntime for durable state, and Host Adapters for auth and chat channels.">
+     aria-label="Four separated layers: Project Workspace for facts and rules, Skills and Inspection for methods, TaskRuntime for durable state, and Host Adapters for auth and messaging.">
   <title>Four Decoupled Layers</title>
   <style>
     .h   { font: 600 16px system-ui, -apple-system, sans-serif; fill: #24292f; }
     .t   { font: 600 14px system-ui, -apple-system, sans-serif; fill: #24292f; }
     .b   { font: 12px system-ui, -apple-system, sans-serif; fill: #57606a; }
     .tag { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #57606a; }
-    .cap { font: 12px system-ui, -apple-system, sans-serif; fill: #57606a; }
     .sep { stroke: #8b949e; stroke-opacity: .35; stroke-width: 1.2; stroke-dasharray: 4 4; }
     @media (prefers-color-scheme: dark) {
       .h, .t { fill: #e6edf3; }
-      .b, .tag, .cap { fill: #8b949e; }
+      .b, .tag { fill: #8b949e; }
     }
   </style>
 
   <text class="h" x="440" y="32" text-anchor="middle">Four Separated Responsibilities (Each Evolves Independently)</text>
 
-  <!-- Horizontal stacked architectural bands -->
   <rect x="44" y="54" width="792" height="44" rx="10" fill="#3fb950" fill-opacity=".10" stroke="#3fb950" stroke-opacity=".5"/>
   <text class="tag" x="64" y="73">1 · WORKSPACE</text>
   <text class="t" x="64" y="90">Project Facts &amp; Rules</text>
@@ -30,12 +28,12 @@
   <rect x="44" y="162" width="792" height="44" rx="10" fill="#a371f7" fill-opacity=".10" stroke="#a371f7" stroke-opacity=".5"/>
   <text class="tag" x="64" y="181">3 · TASK RUNTIME</text>
   <text class="t" x="64" y="198">Durable State (SQLite WAL)</text>
-  <text class="b" x="280" y="189">Task checkpoints · deferred wakeups · reconcile-before-replay · observation dedup</text>
+  <text class="b" x="280" y="189">Task checkpoints · deferred wakeups · check status before retry · alert grouping</text>
 
   <rect x="44" y="216" width="792" height="44" rx="10" fill="#d29922" fill-opacity=".10" stroke="#d29922" stroke-opacity=".5"/>
   <text class="tag" x="64" y="235">4 · HOST &amp; STACK.md</text>
-  <text class="t" x="64" y="252">Tools, Auth &amp; Channels</text>
-  <text class="b" x="280" y="243">Git host · CI/CD · logs &amp; metrics · browser profile · Slack / Lark / CLI notifications</text>
+  <text class="t" x="64" y="252">Tools, Auth &amp; Messaging</text>
+  <text class="b" x="280" y="243">Git host · CI/CD · logs &amp; metrics · browser profile · Slack / Lark / PR notifications</text>
 
   <line class="sep" x1="262" y1="58" x2="262" y2="256"/>
 </svg>

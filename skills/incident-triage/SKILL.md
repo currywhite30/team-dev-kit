@@ -11,8 +11,8 @@ description: >
 
 # Incident triage
 
-Standing rules in `AGENTS.md` apply — especially Rule 1 (propose only),
-Rule 2 (`reconcile-before-replay`), Rule 9 (`live-state-check`), and Rule 10
+Standing rules in `AGENTS.md` apply — especially Rule 1 (`authorized-execution`),
+Rule 2 (`check-before-retry`), Rule 9 (`live-state-check`), and Rule 10
 (`fresh-reader-evidence`).
 
 ## Procedure
@@ -27,10 +27,9 @@ Rule 2 (`reconcile-before-replay`), Rule 9 (`live-state-check`), and Rule 10
    - Check recent deployments, config changes, and feature-flag ramps in the
      preceding window (`deploys` binding).
    - Compare against a healthy control request or prior version when ambiguous.
-3. **Deduplicate & correlate upstream.**
-   - Use `exact_then_llm` matching (via `toolkit/runtime`) to fold repeat alerts
-     from the same root signature into the existing incident record instead of
-     spawning duplicate investigations.
+3. **Group repeated alerts & correlate upstream.**
+   - Fold exact repeat alerts from the same root signature into the existing
+     incident record instead of spawning duplicate investigations.
    - Check whether multiple downstream errors are echoes of one upstream failure
      before opening separate issues.
 4. **Verify completeness & live state before concluding.**

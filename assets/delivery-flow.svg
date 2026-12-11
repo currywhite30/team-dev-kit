@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" role="img"
-     aria-label="How Team Dev Kit connects individual Coding Agents with shared project knowledge across pre-merge review, staged acceptance, and post-release triage.">
+     aria-label="How Team Dev Kit connects individual Coding Agents with shared project knowledge across pre-merge review, staged release and acceptance, and production triage.">
   <title>Team Dev Kit Collaboration Flow</title>
   <style>
     .h   { font: 600 16px system-ui, -apple-system, sans-serif; fill: #24292f; }
@@ -45,20 +45,20 @@
   <!-- Center column: Three Team Stages -->
   <rect x="292" y="58" width="276" height="62" rx="12" fill="#d29922" fill-opacity=".11" stroke="#d29922" stroke-opacity=".55" stroke-width="1.5"/>
   <text class="tag" x="308" y="78">STAGE 1 · PRE-MERGE</text>
-  <text class="t" x="308" y="96">Risk-Scaled Code Review</text>
+  <text class="t" x="308" y="96">Risk-Scaled Review &amp; Merge</text>
   <text class="s" x="308" y="112">Cross-repo callers · isolated repro if needed</text>
 
   <rect x="292" y="134" width="276" height="62" rx="12" fill="#4493f8" fill-opacity=".11" stroke="#4493f8" stroke-opacity=".55" stroke-width="1.5"/>
   <text class="tag" x="308" y="154">STAGE 2 · RELEASE</text>
-  <text class="t" x="308" y="172">Outcome-Based Acceptance</text>
-  <text class="s" x="308" y="188">DAG locks · async wait defer · gap separation</text>
+  <text class="t" x="308" y="172">Staged Rollout &amp; Acceptance</text>
+  <text class="s" x="308" y="188">Outcome checks · async waits · gap separation</text>
 
   <rect x="292" y="210" width="276" height="62" rx="12" fill="#a371f7" fill-opacity=".11" stroke="#a371f7" stroke-opacity=".55" stroke-width="1.5"/>
   <text class="tag" x="308" y="230">STAGE 3 · PRODUCTION</text>
-  <text class="t" x="308" y="248">Correlated Triage &amp; Recovery</text>
-  <text class="s" x="308" y="264">Request ID tracing · reconcile before replay</text>
+  <text class="t" x="308" y="248">Correlated Triage &amp; Alerts</text>
+  <text class="s" x="308" y="264">Request ID tracing · check status before retry</text>
 
-  <!-- Right column: Shared Workspace + Human Decisions -->
+  <!-- Right column: Shared Workspace + Policy Boundaries -->
   <rect x="620" y="62" width="232" height="118" rx="12" fill="#3fb950" fill-opacity=".10" stroke="#3fb950" stroke-opacity=".55" stroke-width="1.5"/>
   <text class="tag" x="636" y="84">VERSIONED IN GIT</text>
   <text class="t" x="636" y="104">Project Workspace</text>
@@ -67,9 +67,9 @@
   <text class="s" x="636" y="158">• E2E cases &amp; lessons.md</text>
 
   <rect x="620" y="196" width="232" height="76" rx="12" fill="#8b949e" fill-opacity=".10" stroke="#8b949e" stroke-opacity=".50" stroke-width="1.5"/>
-  <text class="tag" x="636" y="218">HUMAN OWNERSHIP</text>
-  <text class="t" x="636" y="238">Merge · Deploy · Close</text>
-  <text class="s" x="636" y="257">Agent gathers proof; humans act</text>
+  <text class="tag" x="636" y="218">POLICY &amp; ESCALATION</text>
+  <text class="t" x="636" y="238">Authorized Actions + Gates</text>
+  <text class="s" x="636" y="257">Act in policy; escalate exceptions</text>
 
   <!-- Bidirectional context & feedback -->
   <path class="line" d="M620 112 H574" marker-end="url(#arr)"/>

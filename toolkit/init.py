@@ -99,10 +99,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Initialized Team Dev Kit ({args.mode}) in {args.target.resolve()}:")
     for path, status in results:
         print(f"  - {path}: {status}")
-    print("\nNext 3 quick edits:")
-    print("  1. Fill intentional designs & component ownership in business/service/README.md")
-    print("  2. Add compatibility & path hazards in business/development/review/risk_rules.yaml")
-    print("  3. Bind your repo/log/deploy tools in STACK.md")
+    print("\nNext step — run guided setup in your Coding Agent:")
+    print("  Open Claude Code / Codex / Antigravity in this repo and run skills/kit-setup/SKILL.md")
+    print("  so it probes your tools, drafts business/ from recent MRs, and confirms POLICY.md.")
     return 0
 
 
