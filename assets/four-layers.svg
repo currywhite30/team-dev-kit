@@ -1,71 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" role="img"
-     aria-label="Four decoupled layers: Project Workspace for facts and rules, Portable Skills for methods, Durable TaskRuntime for SQLite WAL state and reconciliation, and Host Adapters for auth and chat channels.">
-  <title>Four Decoupled Architecture Layers</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" role="img"
+     aria-label="Four decoupled layers: Project Workspace for facts and rules, Skills and Inspection for methods, TaskRuntime for durable state, and Host Adapters for auth and chat channels.">
+  <title>Four Decoupled Layers</title>
   <style>
-    .h   { font: 600 17px system-ui, -apple-system, sans-serif; fill: #2f363d; }
-    .t   { font: 600 14px system-ui, -apple-system, sans-serif; fill: #2f363d; }
+    .h   { font: 600 16px system-ui, -apple-system, sans-serif; fill: #24292f; }
+    .t   { font: 600 14px system-ui, -apple-system, sans-serif; fill: #24292f; }
     .b   { font: 12px system-ui, -apple-system, sans-serif; fill: #57606a; }
-    .tag { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #656d76; }
-    .cap { font: 12.5px system-ui, -apple-system, sans-serif; fill: #656d76; }
-    .arr { stroke: #8b949e; stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+    .tag { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #57606a; }
+    .cap { font: 12px system-ui, -apple-system, sans-serif; fill: #57606a; }
+    .sep { stroke: #8b949e; stroke-opacity: .35; stroke-width: 1.2; stroke-dasharray: 4 4; }
     @media (prefers-color-scheme: dark) {
-      .h, .t { fill: #c9d1d9; }
+      .h, .t { fill: #e6edf3; }
       .b, .tag, .cap { fill: #8b949e; }
     }
   </style>
 
-  <text class="h" x="430" y="36" text-anchor="middle">Architecture: Four Independently Evolvable Layers</text>
+  <text class="h" x="440" y="32" text-anchor="middle">Four Separated Responsibilities (Each Evolves Independently)</text>
 
-  <!-- Layer 1: Project Workspace -->
-  <rect x="40" y="64" width="182" height="168" rx="14"
-        fill="#3fb950" fill-opacity=".11" stroke="#3fb950" stroke-opacity=".55" stroke-width="1.5"/>
-  <text class="tag" x="131" y="88" text-anchor="middle">LAYER 1 · DOMAIN FACTS</text>
-  <text class="t" x="131" y="110" text-anchor="middle">Project Workspace</text>
-  <text class="b" x="131" y="136" text-anchor="middle">service/ &amp; resources/</text>
-  <text class="b" x="131" y="155" text-anchor="middle">development/review/</text>
-  <text class="b" x="131" y="174" text-anchor="middle">release/ &amp; testing/cases/</text>
-  <text class="b" x="131" y="193" text-anchor="middle">operations/ &amp; evals/</text>
-  <text class="tag" x="131" y="218" text-anchor="middle">Changes on business PR</text>
+  <!-- Horizontal stacked architectural bands -->
+  <rect x="44" y="54" width="792" height="44" rx="10" fill="#3fb950" fill-opacity=".10" stroke="#3fb950" stroke-opacity=".5"/>
+  <text class="tag" x="64" y="73">1 · WORKSPACE</text>
+  <text class="t" x="64" y="90">Project Facts &amp; Rules</text>
+  <text class="b" x="280" y="81">service/ · resources/ · development/review/ · release/ · testing/cases/ · operations/</text>
 
-  <!-- Layer 2: Portable Skills -->
-  <rect x="242" y="64" width="182" height="168" rx="14"
-        fill="#4493f8" fill-opacity=".11" stroke="#4493f8" stroke-opacity=".55" stroke-width="1.5"/>
-  <text class="tag" x="333" y="88" text-anchor="middle">LAYER 2 · METHODS</text>
-  <text class="t" x="333" y="110" text-anchor="middle">Portable Skills &amp; Kits</text>
-  <text class="b" x="333" y="136" text-anchor="middle">code-review + sandbox</text>
-  <text class="b" x="333" y="155" text-anchor="middle">release-acceptance</text>
-  <text class="b" x="333" y="174" text-anchor="middle">incident-triage</text>
-  <text class="b" x="333" y="193" text-anchor="middle">inspection DAG engine</text>
-  <text class="tag" x="333" y="218" text-anchor="middle">Zero vendor/repo lock-in</text>
+  <rect x="44" y="108" width="792" height="44" rx="10" fill="#4493f8" fill-opacity=".10" stroke="#4493f8" stroke-opacity=".5"/>
+  <text class="tag" x="64" y="127">2 · SKILLS &amp; TOOLKIT</text>
+  <text class="t" x="64" y="144">Reusable Methods</text>
+  <text class="b" x="280" y="135">Risk-scaled review · isolated repro runner · DAG check scheduler · attribution separation</text>
 
-  <!-- Layer 3: TaskRuntime -->
-  <rect x="444" y="64" width="182" height="168" rx="14"
-        fill="#a371f7" fill-opacity=".11" stroke="#a371f7" stroke-opacity=".55" stroke-width="1.5"/>
-  <text class="tag" x="535" y="88" text-anchor="middle">LAYER 3 · DURABILITY</text>
-  <text class="t" x="535" y="110" text-anchor="middle">TaskRuntime (WAL)</text>
-  <text class="b" x="535" y="136" text-anchor="middle">SQLite WAL task journal</text>
-  <text class="b" x="535" y="155" text-anchor="middle">wait &amp; resume handles</text>
-  <text class="b" x="535" y="174" text-anchor="middle">reconcile-before-replay</text>
-  <text class="b" x="535" y="193" text-anchor="middle">exact_then_llm dedup</text>
-  <text class="tag" x="535" y="218" text-anchor="middle">Crash-safe execution</text>
+  <rect x="44" y="162" width="792" height="44" rx="10" fill="#a371f7" fill-opacity=".10" stroke="#a371f7" stroke-opacity=".5"/>
+  <text class="tag" x="64" y="181">3 · TASK RUNTIME</text>
+  <text class="t" x="64" y="198">Durable State (SQLite WAL)</text>
+  <text class="b" x="280" y="189">Task checkpoints · deferred wakeups · reconcile-before-replay · observation dedup</text>
 
-  <!-- Layer 4: Host Adapter -->
-  <rect x="646" y="64" width="174" height="168" rx="14"
-        fill="#d29922" fill-opacity=".11" stroke="#d29922" stroke-opacity=".55" stroke-width="1.5"/>
-  <text class="tag" x="733" y="88" text-anchor="middle">LAYER 4 · DEPLOYMENT</text>
-  <text class="t" x="733" y="110" text-anchor="middle">Host &amp; Channels</text>
-  <text class="b" x="733" y="136" text-anchor="middle">OAuth &amp; identity grants</text>
-  <text class="b" x="733" y="155" text-anchor="middle">Slack / Lark / CLI</text>
-  <text class="b" x="733" y="174" text-anchor="middle">model &amp; browser pool</text>
-  <text class="b" x="733" y="193" text-anchor="middle">webhook / cron ingress</text>
-  <text class="tag" x="733" y="218" text-anchor="middle">Swappable per org</text>
+  <rect x="44" y="216" width="792" height="44" rx="10" fill="#d29922" fill-opacity=".10" stroke="#d29922" stroke-opacity=".5"/>
+  <text class="tag" x="64" y="235">4 · HOST &amp; STACK.md</text>
+  <text class="t" x="64" y="252">Tools, Auth &amp; Channels</text>
+  <text class="b" x="280" y="243">Git host · CI/CD · logs &amp; metrics · browser profile · Slack / Lark / CLI notifications</text>
 
-  <!-- connectors -->
-  <line class="arr" x1="222" y1="148" x2="242" y2="148"/>
-  <line class="arr" x1="424" y1="148" x2="444" y2="148"/>
-  <line class="arr" x1="626" y1="148" x2="646" y2="148"/>
-
-  <text class="cap" x="430" y="264" text-anchor="middle">
-    Single source of truth per concern — update a service rule without editing skills; swap chat hosts without touching playbooks
-  </text>
+  <line class="sep" x1="262" y1="58" x2="262" y2="256"/>
 </svg>

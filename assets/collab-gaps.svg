@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 230" width="880" role="img"
+     aria-label="Breakdown of team coordination failures after adopting individual Coding Agents and directional improvements after introducing shared review and acceptance gates.">
+  <title>Where Team Collaboration Breaks and What Improved</title>
+  <style>
+    .h   { font: 600 15.5px system-ui, -apple-system, sans-serif; fill: #24292f; }
+    .t   { font: 600 13.5px system-ui, -apple-system, sans-serif; fill: #24292f; }
+    .s   { font: 12px system-ui, -apple-system, sans-serif; fill: #57606a; }
+    .pct { font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #24292f; }
+    .good { fill: #1a7f37; font: 700 18px system-ui, -apple-system, sans-serif; }
+    @media (prefers-color-scheme: dark) {
+      .h, .t, .pct { fill: #e6edf3; }
+      .s { fill: #8b949e; }
+      .good { fill: #3fb950; }
+    }
+  </style>
+
+  <!-- Left panel: Proportion of team failures -->
+  <rect x="28" y="18" width="430" height="194" rx="12" fill="#8b949e" fill-opacity=".07" stroke="#8b949e" stroke-opacity=".35"/>
+  <text class="h" x="48" y="48">Where fast individual coding broke team delivery</text>
+
+  <!-- Bar 1: ~70% -->
+  <text class="t" x="48" y="80">Shared-code &amp; merge collisions</text>
+  <text class="pct" x="438" y="80" text-anchor="end">~70%</text>
+  <rect x="48" y="88" width="390" height="12" rx="6" fill="#8b949e" fill-opacity=".2"/>
+  <rect x="48" y="88" width="275" height="12" rx="6" fill="#cf222e" fill-opacity=".75"/>
+
+  <!-- Bar 2: ~17% -->
+  <text class="t" x="48" y="128">Release scope &amp; DB migration skew</text>
+  <text class="pct" x="438" y="128" text-anchor="end">~17%</text>
+  <rect x="48" y="136" width="390" height="12" rx="6" fill="#8b949e" fill-opacity=".2"/>
+  <rect x="48" y="136" width="68" height="12" rx="6" fill="#d29922" fill-opacity=".8"/>
+
+  <!-- Bar 3: ~12% -->
+  <text class="t" x="48" y="176">Cross-surface regression gaps (Web vs CLI)</text>
+  <text class="pct" x="438" y="176" text-anchor="end">~12%</text>
+  <rect x="48" y="184" width="390" height="12" rx="6" fill="#8b949e" fill-opacity=".2"/>
+  <rect x="48" y="184" width="48" height="12" rx="6" fill="#4493f8" fill-opacity=".8"/>
+
+  <!-- Right panel: Observed directional outcomes -->
+  <rect x="478" y="18" width="374" height="194" rx="12" fill="#3fb950" fill-opacity=".07" stroke="#3fb950" stroke-opacity=".40"/>
+  <text class="h" x="498" y="48">Observed trend after adding team gates</text>
+
+  <text class="s" x="498" y="84">Explicit MR revert rate</text>
+  <text class="good" x="832" y="84" text-anchor="end">~1.9% → ~0.7%</text>
+
+  <text class="s" x="498" y="118">Production rollout rollback rate</text>
+  <text class="good" x="832" y="118" text-anchor="end">~7% → ~3%</text>
+
+  <text class="s" x="498" y="152">Pre-merge formal review coverage</text>
+  <text class="good" x="832" y="152" text-anchor="end">~27% → ~60%</text>
+
+  <text class="s" x="498" y="186">Median triage to valid answer</text>
+  <text class="good" x="832" y="186" text-anchor="end">~25m → ~12m</text>
+</svg>

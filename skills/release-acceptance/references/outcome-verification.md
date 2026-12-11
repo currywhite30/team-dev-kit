@@ -2,7 +2,7 @@
 
 # Acceptance reference: outcome verification & attribution separation
 
-> Born from auditing **37 overturned acceptance failures** across 9,954 checks.
+> Distilled from auditing overturned acceptance failures across multi-region E2E runs.
 
 ## Outcome over choreography
 

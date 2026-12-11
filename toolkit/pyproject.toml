@@ -14,5 +14,7 @@ dependencies = []
 yaml = ["PyYAML>=6.0"]
 
 [project.scripts]
+team-init = "toolkit.init:main"
+team-risk-scan = "toolkit.review.risk_scan:main"
 team-inspection = "toolkit.inspection.cli:main"
 team-runtime = "toolkit.runtime.cli:main"

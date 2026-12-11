@@ -2,8 +2,8 @@
 
 # Triage reference: request tracing & premature-conclusion traps
 
-> Distilled from 676 alert diagnostics and 214 on-call threads (reducing median
-> time-to-valid-answer from 25.0 min to 11–13 min).
+> Distilled from production alert diagnostics and on-call threads (roughly halving
+> median time-to-valid-answer from ~25 min to 11–13 min).
 
 ## Three traps that caused early on-call misdiagnoses
 

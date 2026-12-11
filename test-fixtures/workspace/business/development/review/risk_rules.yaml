@@ -1,0 +1,19 @@
+rules:
+  - id: order-api-contract
+    risk: high
+    patterns:
+      - "*order_api*"
+      - "*cli_client*"
+    reason: order_api and cli_client share /v2/orders schema; check field parity.
+    docs:
+      - AGENTS.md
+      - lessons.md
+
+  - id: db-migrations
+    risk: high
+    patterns:
+      - "*.sql"
+      - "*migration*"
+    reason: DB migrations must roll out before order-api runtime code.
+    docs:
+      - AGENTS.md

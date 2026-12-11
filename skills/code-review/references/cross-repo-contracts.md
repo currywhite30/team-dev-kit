@@ -2,9 +2,8 @@
 
 # Code review reference: cross-repo contracts & compatibility (worked example)
 
-> Distilled from real production review catches and 25 overturned false-block
-> reviews. Keep this file's structure — **Symptoms → First checks → Correlation
-> table → Worked case → Expensive rules** — for every high-risk domain your team
+> Distilled from real review catches and overturned false-block reviews. Keep
+> this file's structure — **Symptoms → First checks → Correlation table → Worked case → Expensive rules** — for every high-risk domain your team
 > adds under `business/development/review/`.
 
 ## When this applies
@@ -29,10 +28,10 @@
 
 | If the diff shows | And | What it usually means | Review action |
 |---|---|---|---|
-| New non-null column or required API field | Consumer/control-plane deploys independently | Rollout skew will cause HTTP 500s in lagging regions | **Block (`High`)**: require nullable/defaulted field + deploy-order note *(seen 7× in release drift audit)* |
-| Field removed from UI / config form | Storage schema & read path still parse the field | Intentional backward compatibility, **not** broken deletion | **Do not block**: verify read path & confirm intent *(learned from 25 overturned review blocks)* |
-| Shared helper signature or default changed | Callers exist across Web, CLI, and async workers | One surface updated while CLI/worker callers silently break | **Block (`High`)**: verify all entrypoints or preserve shim *(seen 5× in surface-gap audit)* |
-| Merge conflict resolved in shared module | Another recent MR fixed an edge case in those lines | One branch's fix was silently dropped during resolution | **Block (`High`)**: diff against both parents & restore invariant *(seen 29× in collision audit)* |
+| New non-null column or required API field | Consumer/control-plane deploys independently | Rollout skew will cause HTTP 500s in lagging regions | **Block (`High`)**: require nullable/defaulted field + deploy-order note *(recurring release-drift pattern)* |
+| Field removed from UI / config form | Storage schema & read path still parse the field | Intentional backward compatibility, **not** broken deletion | **Do not block**: verify read path & confirm intent *(common false-block trap)* |
+| Shared helper signature or default changed | Callers exist across Web, CLI, and async workers | One surface updated while CLI/worker callers silently break | **Block (`High`)**: verify all entrypoints or preserve shim *(cross-surface regression pattern)* |
+| Merge conflict resolved in shared module | Another recent MR fixed an edge case in those lines | One branch's fix was silently dropped during resolution | **Block (`High`)**: diff against both parents & restore invariant *(most frequent team collision)* |
 | "Missing" validation in handler | Middleware or gateway upstream enforces it | Validation lives at boundary, not missing | Read full request pipeline before reporting `Risk` |
 
 ## Worked case: the "harmless" column rename across two repos

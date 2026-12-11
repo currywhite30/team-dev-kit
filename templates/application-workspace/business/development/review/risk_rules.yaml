@@ -1,0 +1,34 @@
+# Customize path patterns for your repo so `python3 -m toolkit.review.risk_scan`
+# routes reviewers directly to the right compatibility and release checks.
+rules:
+  - id: db-migrations
+    risk: high
+    patterns:
+      - "*migration*"
+      - "*.sql"
+      - "*schema*"
+    reason: Check deploy order against control-plane/runtime rollout skew.
+    docs:
+      - business/release/deployment/README.md
+      - skills/code-review/references/cross-repo-contracts.md
+
+  - id: shared-api-and-cli
+    risk: high
+    patterns:
+      - "*api*"
+      - "*cli*"
+      - "*proto*"
+    reason: Verify all Web, CLI, and async worker consumers before modifying fields.
+    docs:
+      - business/resources/repositories.yaml
+      - business/development/review/README.md
+
+  - id: auth-and-tenant
+    risk: high
+    patterns:
+      - "*auth*"
+      - "*permission*"
+      - "*tenant*"
+    reason: Trace both ingress validation and downstream permission enforcement.
+    docs:
+      - business/development/review/README.md
